@@ -1,0 +1,24 @@
+.pokemon-card {
+  text-align: center;
+  margin: 16px 0 0;
+}
+
+ion-img {
+  width: 180px;
+  height: 180px;
+  margin: 16px auto 0;
+  image-rendering: pixelated;
+}
+
+.sem-imagem {
+  padding: 48px 16px;
+  color: var(--ion-color-medium);
+}
+
+ion-card-title {
+  font-size: 1.6rem;
+}
+
+.peso {
+  font-size: 1.1rem;
+}

@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Outro Pokémon Aleatório</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Outro Pokémon</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <p class="descricao">Esta tela faz a sua própria busca, independente da primeira.</p>
+
+  <ion-button expand="block" color="primary" [disabled]="carregando()" (click)="buscarOutroPokemon()">
+    <ion-icon slot="start" name="shuffle"></ion-icon>
+    Buscar Outro Pokémon
+  </ion-button>
+
+  @if (carregando()) {
+    <div class="status">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Carregando dados do Pokémon...</p>
+    </div>
+  } @else if (erro()) {
+    <ion-card color="warning" class="erro">
+      <ion-card-content>
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        {{ erro() }}
+      </ion-card-content>
+    </ion-card>
+  } @else if (pokemon(); as pokemon) {
+    <app-pokemon-card [pokemon]="pokemon"></app-pokemon-card>
+  }
+</ion-content>

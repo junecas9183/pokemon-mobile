@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="danger">
+    <ion-title>Pokémon Aleatório</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Pokémon Aleatório</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <p class="descricao">Toque no botão para descobrir um Pokémon entre os 100 primeiros.</p>
+
+  <ion-button expand="block" color="danger" [disabled]="carregando()" (click)="buscarPokemon()">
+    <ion-icon slot="start" name="search"></ion-icon>
+    Buscar Pokémon
+  </ion-button>
+
+  @if (carregando()) {
+    <div class="status">
+      <ion-spinner name="crescent" color="danger"></ion-spinner>
+      <p>Carregando dados do Pokémon...</p>
+    </div>
+  } @else if (erro()) {
+    <ion-card color="warning" class="erro">
+      <ion-card-content>
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        {{ erro() }}
+      </ion-card-content>
+    </ion-card>
+  } @else if (pokemon(); as pokemon) {
+    <app-pokemon-card [pokemon]="pokemon"></app-pokemon-card>
+  }
+</ion-content>

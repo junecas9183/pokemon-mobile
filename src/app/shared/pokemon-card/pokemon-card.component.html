@@ -1,0 +1,16 @@
+<ion-card class="pokemon-card">
+  @if (pokemon.imagem) {
+    <ion-img [src]="pokemon.imagem" [alt]="pokemon.nome"></ion-img>
+  } @else {
+    <div class="sem-imagem">Imagem indisponível</div>
+  }
+
+  <ion-card-header>
+    <ion-card-subtitle>#{{ pokemon.id }}</ion-card-subtitle>
+    <ion-card-title>{{ pokemon.nome | titlecase }}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p class="peso">Peso: <strong>{{ pokemon.pesoKg | number: '1.1-1' }} kg</strong></p>
+  </ion-card-content>
+</ion-card>

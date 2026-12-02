@@ -2,6 +2,12 @@
 
 Aplicativo mobile desenvolvido com **Ionic + Angular** para a revisão da AV2 da disciplina de Mobile.
 
+## Autor
+
+| Nome | Matrícula |
+| --- | --- |
+| José Edeilson da Silva Junior | 01805046 |
+
 ## Objetivo
 
 O app consulta a [PokéAPI](https://pokeapi.co/) e mostra um Pokémon aleatório (ID entre 1 e 100) com:
